@@ -52,7 +52,7 @@ spec:
                 readOnlyRootFilesystem: true
                 capabilities: {drop: ["ALL"]}
             - name: image-renderer
-              image: grafana/grafana-image-renderer:v5.12.11@sha256:cfa6c8f63e6d626f90208f2880f15bd5facc279daec1b9bb642af07aa850d95e
+              image: grafana/grafana-image-renderer:v5.12.14@sha256:fa29ddbfb898d8ad4383257a8652123e9b7de706793d6a3cee204b532d20040a
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
