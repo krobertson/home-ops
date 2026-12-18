@@ -42,7 +42,7 @@ spec:
         group: services
     minecraftServer:
       eula: true
-      version: latest
+      version: "26.3"
       type: NEOFORGE
       whitelist: Zerimis
       ops: Zerimis
