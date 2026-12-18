@@ -1,0 +1,75 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: minecraft-emma
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: minecraft
+  values:
+    deploymentAnnotations:
+      reloader.stakater.com/auto: "true"
+    image:
+      repository: itzg/minecraft-server
+      tag: 2026.12.0-java21@sha256:b3f2444c7103216e6786d4bc4803881263e56a6820e2177db903fd2d7425a456
+    resources:
+      limits:
+        memory: 8Gi
+      requests:
+        cpu: 1000m
+        memory: 4Gi
+    podSecurityContext:
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+      fsGroupChangePolicy: "OnRootMismatch"
+    extraEnv:
+      TZ: "America/Los_Angeles"
+      INIT_MEMORY: 25%
+      MAX_MEMORY: 90%
+    persistence:
+      storageClass: iscsi-retain
+      dataDir:
+        enabled: true
+        # WTF: its Size and not size
+        Size: 20Gi
+    serviceAnnotations:
+      mc-router.itzg.me/externalServerName: mc-emma.r7n.dev
+      gatus.home-operations.com/endpoint: |-
+        group: services
+    minecraftServer:
+      eula: true
+      version: 26.4.1
+      type: NEOFORGE
+      whitelist: Zerimis
+      ops: Zerimis
+      pvp: false
+      onlineMode: true
+      difficulty: easy
+      gameMode: creative
+      levelType: largebiomes
+      viewDistance: 12
+      motd: "R7N Emma"
+      modUrls:
+        - https://github.com/cpburnz/minecraft-prometheus-exporter/releases/download/1.21.6-neoforge-1.2.1/Prometheus-Exporter-1.21.6-neoforge-1.2.1.jar
+      rcon:
+        enabled: true
+      extraPorts:
+        - name: metrics
+          containerPort: 19565
+          service:
+            enabled: true
+            port: 19565
+    #mcbackup:
+    #  enabled: true
+    #  resticHostname: minecraft-survival
+    #  backupMethod: restic
+    #  backupInterval: 1h
+    #  pauseIfNoPlayers: "true"
+    #  pruneResticRetention: "--keep-daily 7 --keep-weekly 5 --keep-monthly 12 --keep-yearly 75"
+    #  envFrom:
+    #    - secretRef:
+    #      name: spaceengineers

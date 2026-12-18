@@ -8,4 +8,5 @@ resources:
   - ./grafanadashboard.yaml
   - ./servicemonitor.yaml
   - ./mc-create.yaml
+  - ./mc-emma.yaml
   - ./mc-thermal.yaml
