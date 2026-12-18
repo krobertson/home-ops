@@ -53,8 +53,6 @@ spec:
       levelType: largebiomes
       viewDistance: 12
       motd: "R7N Emma"
-      modUrls:
-        - https://github.com/cpburnz/minecraft-prometheus-exporter/releases/download/1.21.6-neoforge-1.2.1/Prometheus-Exporter-1.21.6-neoforge-1.2.1.jar
       rcon:
         enabled: true
       extraPorts:
