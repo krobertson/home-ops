@@ -44,7 +44,7 @@ spec:
       eula: true
       version: "26.4.1"
       # type: NEOFORGE
-      whitelist: Zerimis
+      whitelist: Zerimis,LittleMiss8910
       ops: Zerimis
       pvp: false
       onlineMode: true
